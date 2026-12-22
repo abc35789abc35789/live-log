@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111210">
+<meta name="description" content="我的演唱會、音樂劇與現場演出紀錄。">
+<title>我的現場 · LIVE LOG</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="nav-wrap">
+    <a class="brand" href="#overview" aria-label="我的現場，回到總覽">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span><strong>LIVE<span class="green">LOG</span></strong><small>我的現場紀錄</small></span>
+    </a>
+    <nav aria-label="主選單" id="nav">
+      <button data-view="overview" class="nav-btn active">總覽</button>
+      <button data-view="upcoming" class="nav-btn">待看演出 <span id="nav-count"></span></button>
+      <button data-view="archive" class="nav-btn">演出紀錄</button>
+      <button data-view="stats" class="nav-btn">統計</button>
+    </nav>
+  </div>
+</header>
+<main id="main" class="main-wrap" tabindex="-1">
+  <section class="view" id="overview" aria-labelledby="overview-title">
+    <section class="hero">
+      <div class="hero-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-indicator"></span> LIVE ARCHIVE <span class="hero-year" id="hero-year"></span></div>
+        <h1 id="overview-title">我的現場<span class="green">。</span></h1>
+        <p>演唱會、音樂劇與值得記住的每一場演出。</p>
+        <div class="hero-actions"><button class="button primary" data-goto="archive">探索演出紀錄</button><button class="button subtle" data-goto="upcoming">查看待看演出</button></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="vinyl"><div class="vinyl-label"><span>LIVE<br>LOG</span><i></i></div></div>
+        <div class="ticket-deco"><span>ADMIT ONE</span><b>LIVE<br>EXPERIENCE</b><div class="barcode"></div></div>
+      </div>
+    </section>
+    <div class="metric-grid" id="metrics"></div>
+    <div class="overview-grid">
+      <section class="panel next-panel">
+        <div class="section-head"><div><div class="eyebrow section-kicker">UP NEXT</div><h2>下一場演出</h2></div><button class="text-btn" data-goto="upcoming">查看全部</button></div>
+        <div id="next-event"></div>
+      </section>
+      <section class="panel annual-panel">
+        <div class="section-head"><div><div class="eyebrow section-kicker">BY YEAR</div><h2>年度足跡</h2></div><button class="text-btn" data-goto="stats">完整統計</button></div>
+        <div id="year-chart"></div>
+        <div class="legend"><span><i class="legend-dot attended"></i>已舉行</span><span><i class="legend-dot scheduled"></i>待看</span></div>
+      </section>
+    </div>
+    <section class="panel recent-panel">
+      <div class="section-head"><div><div class="eyebrow section-kicker">RECENT SHOWS</div><h2>最近的紀錄</h2></div><button class="text-btn" data-goto="archive">瀏覽歷史</button></div>
+      <div id="recent-events" class="compact-list"></div>
+    </section>
+  </section>
+  <section class="view" id="upcoming" hidden aria-labelledby="upcoming-title">
+    <div class="page-heading"><div><div class="eyebrow section-kicker">UPCOMING SHOWS</div><h1 id="upcoming-title">待看演出</h1><p>下一次走進現場的倒數計時。</p></div><span class="section-count" id="upcoming-count"></span></div>
+    <div class="upcoming-grid" id="upcoming-list"></div>
+  </section>
+  <section class="view" id="archive" hidden aria-labelledby="archive-title">
+    <div class="page-heading"><div><div class="eyebrow section-kicker">THE ARCHIVE</div><h1 id="archive-title">演出紀錄</h1><p>用日期、場館、評分或關鍵字找回每一場演出。</p></div><button id="export" class="button secondary">匯出目前清單 <span aria-hidden="true">↓</span></button></div>
+    <section class="panel filters" aria-label="篩選紀錄">
+      <label class="search-box"><span aria-hidden="true" class="magnifier"></span><input type="search" id="search" placeholder="搜尋名稱、心得、座位或嘉賓…" autocomplete="off"></label>
+      <div class="filter-row">
+        <label>年份<select id="year-filter"><option value="">所有年份</option></select></label>
+        <label>場館<select id="venue-filter"><option value="">所有場館</option></select></label>
+        <label>評分<select id="rating-filter"><option value="">全部評分</option><option value="high">8 分以上</option><option value="medium">7 分</option><option value="low">6 分以下</option><option value="unrated">未評分</option></select></label>
+        <label>狀態<select id="status-filter"><option value="">全部狀態</option><option value="past">已舉行</option><option value="future">待看</option></select></label>
+        <button class="text-btn reset" id="reset">清除篩選</button>
+      </div>
+    </section>
+    <div class="results-toolbar">
+      <span id="result-count" aria-live="polite"></span>
+      <div class="display-actions"><label class="sort-label">排序<select id="sort"><option value="newest">日期新到舊</option><option value="oldest">日期舊到新</option><option value="rating">評分高到低</option><option value="price">票價高到低</option></select></label><div class="view-toggle" role="group" aria-label="顯示模式"><button id="grid-mode" aria-pressed="true" title="卡片顯示">▦ <span>卡片</span></button><button id="list-mode" aria-pressed="false" title="列表顯示">☰ <span>列表</span></button></div></div>
+    </div>
+    <div id="archive-results"></div>
+  </section>
+  <section class="view" id="stats" hidden aria-labelledby="stats-title">
+    <div class="page-heading"><div><div class="eyebrow section-kicker">YOUR LIVE IN NUMBERS</div><h1 id="stats-title">演出統計</h1><p>從歷年紀錄回顧你的現場足跡與觀演偏好。</p></div><label class="stats-select">統計範圍<select id="stats-year"><option value="">歷年紀錄</option></select></label></div>
+    <div class="metric-grid stats-metrics" id="stats-metrics"></div>
+    <div class="stats-grid">
+      <section class="panel"><div class="section-head"><div><div class="eyebrow section-kicker">YEARLY SHOWS</div><h2>各年演出場次</h2></div></div><div id="stats-year-chart"></div><div class="legend"><span><i class="legend-dot attended"></i>已舉行</span><span><i class="legend-dot scheduled"></i>待看</span></div></section>
+      <section class="panel"><div class="section-head"><div><div class="eyebrow section-kicker">SCORE DISTRIBUTION</div><h2>評分分布</h2></div></div><div id="rating-chart" class="horizontal-chart"></div></section>
+      <section class="panel"><div class="section-head"><div><div class="eyebrow section-kicker">FAVOURITE VENUES</div><h2>常去場館</h2></div></div><div id="venue-chart" class="horizontal-chart"></div><p class="chart-note">合併同一場館的常見名稱，依已舉行的紀錄計算。</p></section>
+      <section class="panel"><div class="section-head"><div><div class="eyebrow section-kicker">HIGHEST RATED</div><h2>高評分演出</h2></div></div><div id="top-events" class="compact-list"></div></section>
+      <section class="panel ticket-summary"><div class="section-head"><div><div class="eyebrow section-kicker">TICKET VALUES</div><h2>歷年表列票價</h2></div></div><div id="spending-chart" class="horizontal-chart"></div><p class="chart-note">僅依原表每列所填票價加總，並非實際花費（未計張數、加價、手續費或未填票價）。</p></section>
+    </div>
+  </section>
+</main>
+<footer class="footer"><span>LIVELOG <span class="green">·</span> 個人現場紀錄</span><span>資料擷取：2026/12/22 · 非即時同步 · 取票資料與私人資訊已隱藏</span></footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div id="detail-content"></div>
+  <button id="close-detail" class="close-btn" aria-label="關閉詳細資料">×</button>
+</dialog>
+<noscript>請啟用 JavaScript 以瀏覽演出紀錄。</noscript>
+</body>
+</html>
